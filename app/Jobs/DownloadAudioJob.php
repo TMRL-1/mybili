@@ -10,6 +10,8 @@ class DownloadAudioJob extends BaseScheduledRateLimitedJob
 
     public $tries = 1;
 
+    public $timeout = 1200;
+
     public function __construct(public AudioPart $audioPart)
     {
     }
