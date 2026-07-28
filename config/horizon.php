@@ -232,7 +232,7 @@ return [
                 'balance' => 'simple',
                 'processes' => 2,
                 'tries' => 3,
-                'timeout' => 60,
+                'timeout' => 1300,
             ],
         ],
 
@@ -251,7 +251,7 @@ return [
                 'balance' => 'simple',
                 'processes' => 2,
                 'tries' => 3,
-                'timeout' => 60,
+                'timeout' => 1300,
             ],
         ],
     ],
