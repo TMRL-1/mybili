@@ -298,8 +298,8 @@ class SubscriptionService
         $loaded    = 0;
         while (1) {
             Log::info('get up videos', ['offsetAid' => $offsetAid, 'loaded' => $loaded]);
+            $retry = 0;
             while (1) {
-                $retry = 0;
                 try {
                     $upVideos = $this->bilibiliService->getUpVideos($mid, $offsetAid);
                 } catch (\Exception $e) {

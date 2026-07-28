@@ -6,6 +6,8 @@ use App\Services\SubscriptionService;
 
 class UpdateSubscriptionJob extends BaseScheduledRateLimitedJob
 {
+    public $tries = 1;
+
     protected $subscription;
     protected $pullAll;
 
