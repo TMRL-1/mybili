@@ -4,6 +4,7 @@ namespace App\Services;
 use App\Models\VideoPart;
 use App\Services\BilibiliService;
 use App\Services\BilibiliSuspendService;
+use Illuminate\Support\Facades\Log;
 use App\Services\DownloadFilterService;
 use App\Services\SettingsService;
 
@@ -98,6 +99,40 @@ class DownloadVideoService
         return $this->getDownloadPath($videoPart->video_id, $videoPart->cid);
     }
 
+    /**
+     * Clean stale yt-dlp format fragments left by previously interrupted runs.
+     * yt-dlp writes per-format temporary files like "<base>.f<fmt>.mp4" / ".m4a"
+     * before merging them. If a previous attempt crashed (old 60s timeout kills
+     * left many such partials), yt-dlp's resume logic on the next attempt sees
+     * the stale fragment files, prints "has already been downloaded" and skips
+     * re-fetching them, then ffmpeg merge fails because the partials don't form
+     * a valid input. Delete any "<base>.f*.*" leftovers before spawning yt-dlp
+     * so each download starts from a clean state.
+     *
+     * Safe: only matches "<base>.fXXX.<ext>" patterns and never the '<base>.mp4'
+     * merged output or the '<base>.mp4.hash' PHP-managed hash file.
+     */
+    public function cleanStaleFragments(string $savePath): int
+    {
+        $dir  = dirname($savePath);
+        $base = pathinfo($savePath, PATHINFO_FILENAME);
+        if ($base === '' || !is_dir($dir)) {
+            return 0;
+        }
+        $pattern = $dir . '/' . $base . '.f*.*';
+        $files   = glob($pattern) ?: [];
+        $removed = 0;
+        foreach ($files as $file) {
+            if (is_file($file)) {
+                @unlink($file);
+                $removed++;
+            }
+        }
+        if ($removed > 0) {
+            Log::info('Cleaned stale yt-dlp fragment files', ['savePath' => $savePath, 'removed' => $removed]);
+        }
+        return $removed;
+    }
     /**
      * 视频文件和hash同时存在才认为有效
      */

@@ -65,6 +65,7 @@ class DownloadVideoPartFileAction
             $binPath = base_path('download-video.sh');
 
             $savePath = $this->downloadVideoService->buildVideoPartFilePath($videoPart);
+            $this->downloadVideoService->cleanStaleFragments($savePath);
             Log::info('download video', [
                 'video_id' => $video->id,
                 'part'     => $videoPart->page,

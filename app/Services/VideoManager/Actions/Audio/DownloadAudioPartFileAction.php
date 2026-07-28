@@ -32,6 +32,7 @@ class DownloadAudioPartFileAction
         }
 
         $this->downloadVideoService->createDownloadDirectory();
+        $this->downloadVideoService->cleanStaleFragments($savePath);
 
         Log::info('Download audio', [
             'sid'      => $audioPart->sid,
