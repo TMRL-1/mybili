@@ -42,7 +42,7 @@ class DownloadAudioPartFileAction
         [$output, $result] = $this->execDownloadAudio($url, $savePath);
 
         if ($result != 0) {
-            $msg = implode('', $output);
+            $msg = implode("\n", $output);
             throw new \Exception("音频下载异常:\n" . $msg);
         }
 
@@ -72,7 +72,7 @@ class DownloadAudioPartFileAction
         exec($command . ' 2>&1', $output, $result);
 
         if ($result != 0) {
-            $msg = implode('', $output);
+            $msg = implode("\n", $output);
             if (strpos($msg, '412') !== false) {
                 Log::error('Check 412 error, set suspend for bilibili high rate limit', ['msg' => $msg, 'url' => $url]);
                 $this->bilibiliSuspendService->setSuspend();

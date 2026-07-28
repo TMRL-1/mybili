@@ -75,7 +75,7 @@ class DownloadVideoPartFileAction
 
             list($output, $result) = $this->execDownloadVideo($url, $savePath, $videoPart->page);
             if ($result != 0) {
-                $msg = implode('', $output);
+                $msg = implode("\n", $output);
                 throw new \Exception("下载异常:\n" . $msg);
             }
             Log::info('download video output', ['video_id' => $video->id, 'part' => $videoPart->page, 'output' => $output]);
@@ -99,7 +99,7 @@ class DownloadVideoPartFileAction
         exec($command . ' 2>&1', $output, $result);
 
         if ($result != 0) {
-            $msg = implode('', $output);
+            $msg = implode("\n", $output);
             if (strpos($msg, "412") !== false) {
                 Log::error("Check 412 error, set suspend for bilibili high rate limit", ['msg' => $msg, 'url' => $url, 'page' => $page]);
                 $this->bilibiliSuspendService->setSuspend();
