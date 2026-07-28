@@ -96,7 +96,7 @@ class DownloadVideoPartFileAction
             file_put_contents($cookiePath, $this->settingsService->get(SettingKey::COOKIES_CONTENT));
             $command = sprintf('yt-dlp_linux -f "bestvideo+bestaudio/best" --playlist-items %s --cookies=%s -o %s %s', escapeshellarg($page), escapeshellarg($cookiePath), escapeshellarg($savePath), escapeshellarg($url));
         }
-        exec($command, $output, $result);
+        exec($command . ' 2>&1', $output, $result);
 
         if ($result != 0) {
             $msg = implode('', $output);

@@ -69,7 +69,7 @@ class DownloadAudioPartFileAction
             );
         }
 
-        exec($command, $output, $result);
+        exec($command . ' 2>&1', $output, $result);
 
         if ($result != 0) {
             $msg = implode('', $output);
