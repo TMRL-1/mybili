@@ -34,7 +34,7 @@ class DownloadQueue extends Model
     public const MAX_RETRIES = 3;
 
     // 超过此时间仍处于 running 状态视为卡死，重置回 pending（秒）
-    public const STUCK_TIMEOUT = 600;
+    public const STUCK_TIMEOUT = 1800; // > Job timeout 1200 + supervisor 1300, never reset mid-download
 
     public static function buildUniqueKey(string $type, int $id): string
     {
