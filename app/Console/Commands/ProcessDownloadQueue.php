@@ -26,7 +26,7 @@ class ProcessDownloadQueue extends Command
 
     public function handle(): int
     {
-        // 1. Reset stuck tasks (running > 30 min)
+        // 1. 重置卡死任务（running 超过 6 小时）
         $reset = $this->downloadQueueService->resetStuckTasks();
         if ($reset > 0) {
             Log::warning("Reset {$reset} stuck download tasks back to pending");
